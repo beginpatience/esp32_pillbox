@@ -1,0 +1,566 @@
+{
+  "version": "1.0",
+  "profile": {
+    "industryId": "1",
+    "sceneId": "14",
+    "categoryId": "319",
+    "productId": "yp991B99vS"
+  },
+  "properties": [
+    {
+      "identifier": "temperature",
+      "name": "温度",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "DHT11 温度数据",
+      "dataType": {
+        "type": "double",
+        "specs": {
+          "max": "60",
+          "min": "0",
+          "step": "0.1",
+          "unit": "℃"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "humidity",
+      "name": "湿度",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "DHT11 湿度数据",
+      "dataType": {
+        "type": "double",
+        "specs": {
+          "max": "100",
+          "min": "0",
+          "step": "1",
+          "unit": "%RH"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "light",
+      "name": "光照原始值",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "光敏传感器 ADC 原始值",
+      "dataType": {
+        "type": "int32",
+        "specs": {
+          "max": "4095",
+          "min": "0",
+          "step": "1",
+          "unit": ""
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "online",
+      "name": "在线标记",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "设备在线状态标记",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "currentStatus",
+      "name": "当前提醒状态",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "设备当前提醒状态",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "32"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "currentSlotId",
+      "name": "当前药仓",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "当前提醒对应的药仓 ID",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "16"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "currentMedicineName",
+      "name": "当前药名",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "当前提醒药名",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "64"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "retryCount",
+      "name": "重试次数",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "当前提醒重试次数",
+      "dataType": {
+        "type": "int32",
+        "specs": {
+          "max": "10",
+          "min": "0",
+          "step": "1",
+          "unit": ""
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "irMorning",
+      "name": "早仓红外状态",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "早间药仓红外检测状态",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "irNoon",
+      "name": "午仓红外状态",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "午间药仓红外检测状态",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "irEvening",
+      "name": "晚仓红外状态",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "晚间药仓红外检测状态",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "boxOpenAlert",
+      "name": "未闭合告警",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "任意药仓持续未闭合超过阈值时为 true",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "boxOpenSlotId",
+      "name": "告警药仓编号",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "当前触发未闭合告警的药仓时段标识",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "16"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "rssi",
+      "name": "WiFi信号强度",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "当前 WiFi RSSI",
+      "dataType": {
+        "type": "int32",
+        "specs": {
+          "max": "0",
+          "min": "-120",
+          "step": "1",
+          "unit": "dBm"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "lightEnabled",
+      "name": "提醒灯开关",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "是否启用提醒灯",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "vibrationEnabled",
+      "name": "震动开关",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "是否启用震动提醒",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "voiceEnabled",
+      "name": "语音开关",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "是否启用语音提醒",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot1AlarmEnabled",
+      "name": "一号仓闹钟启用",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "是否启用1号仓闹钟",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot1AlarmTime",
+      "name": "闹钟1时间",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "1号仓闹钟时间，格式 HH:MM",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "5"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot2AlarmEnabled",
+      "name": "二号仓闹钟启用",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "是否启用2号仓闹钟",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot2AlarmTime",
+      "name": "闹钟2时间",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "2号仓闹钟时间，格式 HH:MM",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "5"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot3AlarmEnabled",
+      "name": "三号仓闹钟启用",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "是否启用3号仓闹钟",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot3AlarmTime",
+      "name": "闹钟3时间",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "3号仓闹钟时间，格式 HH:MM",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "5"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot1MedicineName",
+      "name": "一号仓药名",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "1号仓药名，建议英文输入",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "32"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot2MedicineName",
+      "name": "二号仓药名",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "2号仓药名，建议英文输入",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "32"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "slot3MedicineName",
+      "name": "三号仓药名",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "3号仓药名，建议英文输入",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "32"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "networkStatus",
+      "name": "网络状态",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "设备当前网络连接状态",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "32"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "triggerTestReminder",
+      "name": "触发测试提醒",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "远程触发一次测试提醒",
+      "dataType": {
+        "type": "bool",
+        "specs": {
+          "true": "1",
+          "false": "0"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "targetSlotId",
+      "name": "测试药仓编号",
+      "functionType": "u",
+      "accessMode": "rw",
+      "desc": "远程测试时指定固定药仓编号，1=早药仓，2=中药仓，3=晚药仓；与时段绑定",
+      "dataType": {
+        "type": "string",
+        "specs": {
+          "length": "16"
+        }
+      },
+      "functionMode": "property",
+      "required": false
+    },
+    {
+      "identifier": "reminder_event",
+      "name": "提醒事件",
+      "functionType": "u",
+      "accessMode": "r",
+      "desc": "提醒状态机事件上报对象",
+      "dataType": {
+        "type": "struct",
+        "specs": [
+          {
+            "identifier": "slotId",
+            "name": "药仓ID",
+            "dataType": {
+              "type": "string",
+              "specs": {
+                "length": "16"
+              }
+            }
+          },
+          {
+            "identifier": "medicineName",
+            "name": "药名",
+            "dataType": {
+              "type": "string",
+              "specs": {
+                "length": "64"
+              }
+            }
+          },
+          {
+            "identifier": "status",
+            "name": "提醒状态",
+            "dataType": {
+              "type": "string",
+              "specs": {
+                "length": "32"
+              }
+            }
+          },
+          {
+            "identifier": "retryCount",
+            "name": "重试次数",
+            "dataType": {
+              "type": "int32",
+              "specs": {
+                "max": "10",
+                "min": "0",
+                "step": "1",
+                "unit": ""
+              }
+            }
+          },
+          {
+            "identifier": "alertLevel",
+            "name": "告警级别",
+            "dataType": {
+              "type": "string",
+              "specs": {
+                "length": "16"
+              }
+            }
+          },
+          {
+            "identifier": "confirmed",
+            "name": "是否确认",
+            "dataType": {
+              "type": "bool",
+              "specs": {
+                "true": "1",
+                "false": "0"
+              }
+            }
+          },
+          {
+            "identifier": "taken",
+            "name": "是否取药",
+            "dataType": {
+              "type": "bool",
+              "specs": {
+                "true": "1",
+                "false": "0"
+              }
+            }
+          }
+        ]
+      },
+      "functionMode": "property",
+      "required": false
+    }
+  ],
+  "events": [],
+  "services": [],
+  "combs": []
+}
+
