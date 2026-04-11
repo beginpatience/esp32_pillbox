@@ -1,0 +1,34 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="page-title">历史与告警</view>
+    <view class="page-subtitle">仅保留最近10条最终结果和当前告警</view>
+  </view>
+
+  <view class="alert-card" wx:if="{{currentAlert}}">
+    <view class="alert-title">当前告警</view>
+    <view class="alert-text">{{currentAlert}}</view>
+  </view>
+
+  <view class="panel-card" wx:if="{{historyRecords.length}}">
+    <view class="section-title">最近10条</view>
+    <view class="record-card" wx:for="{{historyRecords}}" wx:key="key">
+      <view class="record-summary">
+        <view>
+          <view class="record-summary-title">{{item.date}} {{item.time}}</view>
+          <view class="record-summary-subtitle">{{item.slot}} · {{item.medicineName}}</view>
+        </view>
+        <view class="record-summary-side">
+          <text class="{{item.statusBadgeClass}}">{{item.statusText}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="panel-card" wx:if="{{!historyRecords.length && !error}}">
+    <view class="warn-text">暂无最终结果记录</view>
+  </view>
+
+  <view class="panel-card" wx:if="{{error}}">
+    <view class="warn-text">{{error}}</view>
+  </view>
+</view>

@@ -1,0 +1,90 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="page-title">闹钟与药仓</view>
+    <view class="page-subtitle">每个闹钟固定绑定一个药仓，到点自动触发提醒</view>
+  </view>
+
+  <view class="panel-card">
+    <view class="section-title">提醒输出方式</view>
+    <view class="row row--toggle" data-field="lightEnabled" bindtap="handleToggleTap">
+      <text class="row-label">提醒灯</text>
+      <view class="toggle-switch {{lightEnabled ? 'toggle-switch--on' : ''}}">
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="row row--toggle" data-field="vibrationEnabled" bindtap="handleToggleTap">
+      <text class="row-label">震动</text>
+      <view class="toggle-switch {{vibrationEnabled ? 'toggle-switch--on' : ''}}">
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="row row--toggle" data-field="voiceEnabled" bindtap="handleToggleTap">
+      <text class="row-label">语音</text>
+      <view class="toggle-switch {{voiceEnabled ? 'toggle-switch--on' : ''}}">
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="warn-text">这里设置的是下一次提醒的输出方式，不是即时动作控制。</view>
+    <button class="primary-button" bindtap="handleSaveControl">保存提醒方式</button>
+  </view>
+
+  <view class="panel-card">
+    <view class="section-title">闹钟与药仓组合</view>
+    <view class="row row--toggle" data-field="slot1Enabled" bindtap="handleToggleTap">
+      <text class="row-label">1号仓启用</text>
+      <view class="toggle-switch {{slot1Enabled ? 'toggle-switch--on' : ''}}">
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="row {{!slot1Enabled ? 'row--disabled' : ''}}">
+      <text class="row-label">闹钟1 -> 1号仓</text>
+      <picker mode="time" value="{{slot1}}" data-field="slot1" bindchange="handleTimeChange" disabled="{{!slot1Enabled}}">
+        <view class="row-value">{{slot1}}</view>
+      </picker>
+    </view>
+    <view class="row row--toggle" data-field="slot2Enabled" bindtap="handleToggleTap">
+      <text class="row-label">2号仓启用</text>
+      <view class="toggle-switch {{slot2Enabled ? 'toggle-switch--on' : ''}}">
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="row {{!slot2Enabled ? 'row--disabled' : ''}}">
+      <text class="row-label">闹钟2 -> 2号仓</text>
+      <picker mode="time" value="{{slot2}}" data-field="slot2" bindchange="handleTimeChange" disabled="{{!slot2Enabled}}">
+        <view class="row-value">{{slot2}}</view>
+      </picker>
+    </view>
+    <view class="row row--toggle" data-field="slot3Enabled" bindtap="handleToggleTap">
+      <text class="row-label">3号仓启用</text>
+      <view class="toggle-switch {{slot3Enabled ? 'toggle-switch--on' : ''}}">
+        <view class="toggle-knob"></view>
+      </view>
+    </view>
+    <view class="row {{!slot3Enabled ? 'row--disabled' : ''}}">
+      <text class="row-label">闹钟3 -> 3号仓</text>
+      <picker mode="time" value="{{slot3}}" data-field="slot3" bindchange="handleTimeChange" disabled="{{!slot3Enabled}}">
+        <view class="row-value">{{slot3}}</view>
+      </picker>
+    </view>
+    <view class="warn-text">仅启用的闹钟需要互不相同。</view>
+    <button class="primary-button" bindtap="handleSaveAlarms">保存闹钟组合</button>
+  </view>
+
+  <view class="panel-card">
+    <view class="section-title">药仓药名</view>
+    <view class="row row--input">
+      <text class="row-label">1号仓</text>
+      <input class="row-input" value="{{slot1Medicine}}" data-field="slot1Medicine" bindinput="handleMedicineInput" placeholder="English only" />
+    </view>
+    <view class="row row--input">
+      <text class="row-label">2号仓</text>
+      <input class="row-input" value="{{slot2Medicine}}" data-field="slot2Medicine" bindinput="handleMedicineInput" placeholder="English only" />
+    </view>
+    <view class="row row--input">
+      <text class="row-label">3号仓</text>
+      <input class="row-input" value="{{slot3Medicine}}" data-field="slot3Medicine" bindinput="handleMedicineInput" placeholder="English only" />
+    </view>
+    <view class="warn-text">药名仅支持英文、数字、空格和常见符号。</view>
+    <button class="primary-button" bindtap="handleSaveMedicines">保存药名</button>
+  </view>
+</view>

@@ -1,0 +1,52 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="page-title">药盒实时状态</view>
+    <view class="page-subtitle">只保留当前最关键的信息</view>
+  </view>
+
+  <view class="alert-card" wx:if="{{snapshot && snapshot.alertMessage}}">
+    <view class="alert-title">当前告警</view>
+    <view class="alert-text">{{snapshot.alertMessage}}</view>
+  </view>
+
+  <view class="panel-card" wx:if="{{snapshot}}">
+    <view class="status-grid">
+      <view class="status-item">
+        <text class="status-label">在线状态</text>
+        <text class="status-value">{{snapshot.online ? '在线' : '离线'}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">提醒状态</text>
+        <text class="status-value {{snapshot.currentStatusClass}}">{{snapshot.currentStatusText}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">当前药仓</text>
+        <text class="status-value">{{snapshot.currentSlotLabel}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">药名</text>
+        <text class="status-value">{{snapshot.currentMedicineName}}</text>
+      </view>
+    </view>
+    <view class="row">
+      <text class="row-label">温度</text>
+      <text class="row-value">{{snapshot.temperature}} C</text>
+    </view>
+    <view class="row">
+      <text class="row-label">湿度</text>
+      <text class="row-value">{{snapshot.humidity}} %</text>
+    </view>
+  </view>
+
+  <view class="panel-card" wx:if="{{snapshot}}">
+    <view class="section-title">药仓药品对应</view>
+    <view class="mapping-row" wx:for="{{snapshot.slotMedicines}}" wx:key="slotLabel">
+      <text class="mapping-slot">{{item.slotLabel}}</text>
+      <text class="mapping-medicine">{{item.medicineName}}</text>
+    </view>
+  </view>
+
+  <view class="panel-card" wx:if="{{error}}">
+    <view class="warn-text">{{error}}</view>
+  </view>
+</view>
